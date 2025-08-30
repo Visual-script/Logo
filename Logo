@@ -1,0 +1,105 @@
+local StarterGui = game:GetService("StarterGui")
+local UserInputService = game:GetService("UserInputService")
+local player = game.Players.LocalPlayer
+
+-- Disable all CoreGui except Roblox logo (TopBar)
+StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, false)
+StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
+-- Keep Roblox logo and topbar visible
+StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.TopBar, true)
+
+-- Disable leave/reset button
+pcall(function()
+    StarterGui:SetCore("ResetButtonCallback", true)
+end)
+
+-- Block all player input
+UserInputService.ModalEnabled = true
+
+-- Create loading screen GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "GrowAGardenLoadingGui"
+screenGui.ResetOnSpawn = false
+screenGui.IgnoreGuiInset = true
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+bg.BorderSizePixel = 0
+bg.Parent = screenGui
+
+local title = Instance.new("TextLabel")
+title.Text = "GROW A GARDEN"
+title.Font = Enum.Font.GothamBlack
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Size = UDim2.new(1, 0, 0.2, 0)
+title.Position = UDim2.new(0, 0, 0.2, 0)
+title.BackgroundTransparency = 1
+title.Parent = bg
+
+local loadingText = Instance.new("TextLabel")
+loadingText.Text = "Loading..."
+loadingText.Font = Enum.Font.GothamMedium
+loadingText.TextScaled = true
+loadingText.TextColor3 = Color3.fromRGB(220, 220, 220)
+loadingText.Size = UDim2.new(0.4, 0, 0.05, 0)
+loadingText.Position = UDim2.new(0.3, 0, 0.45, 0)
+loadingText.BackgroundTransparency = 1
+loadingText.Parent = bg
+
+local barBackground = Instance.new("Frame")
+barBackground.Size = UDim2.new(0.4, 0, 0.025, 0)
+barBackground.Position = UDim2.new(0.3, 0, 0.52, 0)
+barBackground.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+barBackground.BorderSizePixel = 0
+barBackground.Parent = bg
+
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.new(0, 0, 1, 0)
+barFill.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+barFill.BorderSizePixel = 0
+barFill.Parent = barBackground
+
+local skipText = Instance.new("TextLabel")
+skipText.Text = "Skip Loading [Not Recommended]"
+skipText.Font = Enum.Font.Gotham
+skipText.TextScaled = true
+skipText.TextColor3 = Color3.fromRGB(120, 120, 120)
+skipText.Size = UDim2.new(0.6, 0, 0.04, 0)
+skipText.Position = UDim2.new(0.2, 0, 0.58, 0)
+skipText.BackgroundTransparency = 1
+skipText.Parent = bg
+
+local tipText = Instance.new("TextLabel")
+tipText.Text = "TIP: Skipping loading might cause some assets not fully loaded!"
+tipText.Font = Enum.Font.GothamSemibold
+tipText.TextScaled = true
+tipText.TextColor3 = Color3.fromRGB(180, 180, 180)
+tipText.Size = UDim2.new(0.9, 0, 0.035, 0)
+tipText.Position = UDim2.new(0.05, 0, 0.63, 0)
+tipText.BackgroundTransparency = 1
+tipText.Parent = bg
+
+-- Tween loading bar to 99%
+local TweenService = game:GetService("TweenService")
+local tween = TweenService:Create(
+    barFill,
+    TweenInfo.new(6, Enum.EasingStyle.Linear),
+    { Size = UDim2.new(0.99, 0, 1, 0) }
+)
+tween:Play()
+
+-- When loading is done, remove loading screen and enable input
+-- Uncomment and adjust timing as needed:
+
+-- task.delay(10, function()
+--     UserInputService.ModalEnabled = false
+--     StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, true)
+--     StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, true)
+--     pcall(function()
+--         StarterGui:SetCore("ResetButtonCallback", false)
+--     end)
+--     screenGui:Destroy()
+-- end)
